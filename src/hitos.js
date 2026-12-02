@@ -46,10 +46,11 @@ import obelisco1940 from './lugares/obelisco-1940.js';
 import plazaColon from './lugares/plaza-colon.js';
 import obras1950 from './lugares/obras-1950.js';
 import nereidas1903 from './lugares/nereidas-1903.js';
+import palacioAguasCorrientes from './lugares/palacio-aguas-corrientes.js';
 
 const PIEDRA = 6, TINTA = 7, PIZARRA = 8, CASA = 0, FOLLAJE = 5, PINTADO = 9;
 // Los lugares hechos a mano, cada uno en su archivo (src/lugares/LEEME.md cuenta con qué se construyen).
-const LUGARES = { nueveDeJulio, plazaCongreso, plazaDeMayo, puerto, puertoMadero, diagonalNorte, teatroColon, puertoNuevo, cabildo, casaRosada, subteA, avenidaDeMayo, retiro, modernos, viejos1867, plazaSanMartin, plazaLavalle, plazaConstitucion, plazaOnce, plazaBritanica, obelisco1940, playasRetiro, palermo, barrios, plazaColon, obras1950, nereidas1903 }; // (playasRetiro va al final: cada pieza que se agrega le corre la tirada de colores a las que siguen)
+const LUGARES = { nueveDeJulio, plazaCongreso, plazaDeMayo, puerto, puertoMadero, diagonalNorte, teatroColon, puertoNuevo, cabildo, casaRosada, subteA, avenidaDeMayo, retiro, modernos, viejos1867, plazaSanMartin, plazaLavalle, plazaConstitucion, plazaOnce, plazaBritanica, obelisco1940, playasRetiro, palermo, barrios, plazaColon, obras1950, nereidas1903, palacioAguasCorrientes }; // (playasRetiro va al final: cada pieza que se agrega le corre la tirada de colores a las que siguen)
 /** De qué va pintado lo PINTADO (el número va en aWall.z; los colores están en src/tinta.js). */
 export const PINTA = { MADERA: 0, VERDE: 1, BRONCE: 2, ROJO: 3, OCRE: 4, LONA: 5, BALASTO: 6, CESPED: 7, AGUA: 8, BALDOSA: 9, GRANZA: 10, ADOQUIN: 11, FLORES: 12, ASFALTO: 13, CHAPA: 14, NEGRO: 15, BLANCO: 16, LADRILLO: 17, PATINA: 18, COBRE: 19 };
 /** De dónde a dónde van los puntos de cada lugar en la malla, en la de lo que va a ras del suelo y en la lista de
@@ -463,14 +464,9 @@ export function createHitos({ meta, mz }, tinta) {
     }
   }
 
-  { // el Palacio de Aguas Corrientes (1894): una manzana entera de tres pisos de terracota, con un pabellón de mansarda
-    // en cada esquina y otro en el medio de cada frente. Adentro no hay salones: son los tanques de agua.
-    const T = obra('aguas', LADRILLO), e = EDIFICIOS.aguas, L = e.largo - 2, A = e.ancho - 2, H = 18;
-    T.cuerpo(L, H, A, 0, 0, 0, 3); T.mansarda(L - 14, A - 14, 3.2, 0, H, 0, 14);
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) T.pabellon(15, 22, 15, sx * (L / 2 - 6.6), sz * (A / 2 - 6.6), 4, 7, 4);
-    for (const s of [-1, 1]) { T.pabellon(26, 23, 8, 0, s * (A / 2 - 3), 4, 8, 3); T.pabellon(8, 23, 26, s * (L / 2 - 3), 0, 4, 8, 3); }
-    T.vano(4.4, 8, 0, 0, A / 2 + 1.06, '+z'); T.vano(4.4, 8, L / 2 + 1.06, 0, 0, '+x');
-  }
+  // (el Palacio de Aguas Corrientes, de 1894, está en src/lugares/palacio-aguas-corrientes.js. Acá quedan repuestas las
+  // 28 tiradas de color que gastaban sus piezas, para que a los edificios que siguen no les cambien los colores.)
+  for (let i = 0; i < 28; i++) seed = (seed * 7.31 + 0.173) % 1;
 
   // (la Casa Rosada, entera hasta 1938 y como quedó después, está en src/lugares/casa-rosada.js)
 

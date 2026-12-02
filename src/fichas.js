@@ -658,9 +658,11 @@ export const FICHAS = {
     texto: [
       'Después de las epidemias de cólera y de fiebre amarilla, la ciudad encaró las obras de agua corriente y cloacas. Este depósito lo proyectó la firma inglesa Bateman, Parsons & Bateman; las fachadas las dirigieron el ingeniero sueco Carlos Nyströmer y el arquitecto noruego Olaf Boye. Se construyó entre 1887 y 1894.',
       'Adentro no hay salones: una estructura de hierro sostiene doce tanques, para 72 millones de litros. Afuera, 300.000 piezas de terracota esmaltada traídas de Gran Bretaña.',
+      'El modelo sigue las medidas que publicó Parsons, uno de los ingenieros de la obra, en 1896: 90 metros de lado, 20 hasta el parapeto y 13 naves de techo. Son supuestos las alturas de las torres de las esquinas, el pórtico de Ayacucho, hecho igual al de Riobamba, y el borde del jardín.',
     ],
     hoyEs: 'sigue en pie, en la avenida Córdoba al 1900, con oficinas de AySA y un museo. Monumento Histórico Nacional desde 1989.',
     fotos: ['aguas-1890', 'aguas-1930'],
+    por: '@pablocabovianco',
   },
   'Casa Rosada': {
     era: 'La Casa de Gobierno terminada, con el arco que une sus dos mitades. De 1898.',
